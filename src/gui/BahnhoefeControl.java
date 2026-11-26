@@ -21,8 +21,8 @@ public class BahnhoefeControl {
 	
 	public void leseAusDatei(String typ){
 		try {
-      		if("csv".equals(typ)){
-      			bahnModel.leseAusDatei();
+      		if("csv".equals(typ) || "txt".equals(typ)){
+      			bahnModel.leseAusDatei(typ);
       			bahnView.zeigeInformationsfensterAn(
       	  	   			"Der Bahnhof wurde gelesen!");
       		}else {
@@ -32,6 +32,7 @@ public class BahnhoefeControl {
     	   		}
     		}
     		catch(IOException exc){
+    			exc.printStackTrace();
     			bahnView.zeigeFehlermeldungsfensterAn(
     				"IOException beim Lesen!");
     		}
