@@ -1,11 +1,12 @@
-package gui;
+package gui.guiBahnhoefe;
 
 import java.io.IOException;
 
 import business.BahnhoefeModel;
 import javafx.stage.Stage;
+import ownUtil.ObserverVonJerraoui;
 
-public class BahnhoefeControl {
+public class BahnhoefeControl implements ObserverVonJerraoui{
 	
 	private BahnhoefeModel bahnModel;
 	private BahnhoefeView bahnView;
@@ -13,7 +14,8 @@ public class BahnhoefeControl {
 	
 	public BahnhoefeControl(Stage primaryStage) {
 		
-		this.bahnModel = new BahnhoefeModel();
+		this.bahnModel = BahnhoefeModel.getInstance();
+		this.bahnModel.addObserverVonJerraoui(this);
 		this.bahnView = new BahnhoefeView(this,primaryStage,bahnModel);
 		
 	}
@@ -23,8 +25,8 @@ public class BahnhoefeControl {
 		try {
       		if("csv".equals(typ) || "txt".equals(typ)){
       			bahnModel.leseAusDatei(typ);
-      			bahnView.zeigeInformationsfensterAn(
-      	  	   			"Der Bahnhof wurde gelesen!");
+      			//bahnView.zeigeInformationsfensterAn(
+      	  	   		//	"Der Bahnhof wurde gelesen!");
       		}else {
       			
       			bahnView.zeigeInformationsfensterAn(
@@ -37,6 +39,7 @@ public class BahnhoefeControl {
     				"IOException beim Lesen!");
     		}
     		catch(Exception exc){
+    			exc.printStackTrace();
     			bahnView.zeigeFehlermeldungsfensterAn(
     				"Unbekannter Fehler beim Lesen!");
     		}
@@ -57,6 +60,13 @@ public class BahnhoefeControl {
 			bahnView.zeigeFehlermeldungsfensterAn(
 				"Unbekannter Fehler beim Speichern!");
 		}
+		
+	}
+
+
+	@Override
+	public void update() {
+		bahnView.zeigeBahnhoefeAn();
 		
 	}
 	

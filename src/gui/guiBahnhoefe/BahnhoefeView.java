@@ -1,4 +1,4 @@
-package gui;
+package gui.guiBahnhoefe;
 
 
 
@@ -169,14 +169,13 @@ public class BahnhoefeView {
 	   	            Integer.parseInt(txtAnzahlGleise.getText()),
 	   	        	Integer.parseInt(txtLetzteRenovierung.getText()),
 	    		    txtZugarten.getText().split(";")));
-	    		zeigeInformationsfensterAn("Der Bahnhof wurde aufgenommen!");
+	    		//zeigeInformationsfensterAn("Der Bahnhof wurde aufgenommen!");
 	       	}
 	       	catch(Exception exc){
 	       		zeigeFehlermeldungsfensterAn(exc.getMessage());
 	     	}
 	    }
-	   
-	    private void zeigeBahnhoefeAn(){
+	    void zeigeBahnhoefeAn(){
 	    	if(bahnModel.getBahnhof()!= null){
 	    		txtAnzeige.setText(
 	    		bahnModel.getBahnhof().gibBahnhofZurueck(' '));
