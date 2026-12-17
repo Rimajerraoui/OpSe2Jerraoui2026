@@ -1,6 +1,7 @@
 package gui.guiMobilitaetsangebote;
    
 import business.BahnhoefeModel;
+import business.Bahnhof;
 import javafx.event.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -71,10 +72,12 @@ private BahnhoefeModel bahnhoefeModel;
     }
    
     public void zeigeBahnhoefeAn(){
-    		if(bahnhoefeModel.getBahnhof() != null){
-    			txtAnzeigeBahnhoefe.setText(
-    				bahnhoefeModel.getBahnhof()
- 				.gibBahnhofZurueck(' '));
+    		if(bahnhoefeModel.getBahnhoefe() != null){
+    			StringBuffer text = new StringBuffer();
+    			for(Bahnhof bahnhof : bahnhoefeModel.getBahnhoefe()) {
+    				text.append(bahnhof.gibBahnhofZurueck(' ')).append("\n");
+    			}
+    			txtAnzeigeBahnhoefe.setText(text.toString());
     		}
     		else{
     			zeigeInformationsfensterAn(
@@ -88,6 +91,8 @@ private BahnhoefeModel bahnhoefeModel;
     }	
     
 }
+
+
 
 
 

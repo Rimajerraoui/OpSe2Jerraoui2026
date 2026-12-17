@@ -10,6 +10,10 @@ public class Bahnhof {
     
     public Bahnhof(String name, String ort, int anzahlGleise,
        	int letzteRenovierung, String[] zugarten){
+    	if (zugarten == null) {
+	    	throw new IllegalArgumentException("Die Zugarten fehlen!");
+	    }
+
     	this.name = name;
       	this.ort = ort;
        	this.anzahlGleise = anzahlGleise;

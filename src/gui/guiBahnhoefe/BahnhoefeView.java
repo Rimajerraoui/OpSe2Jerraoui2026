@@ -153,17 +153,13 @@ public class BahnhoefeView {
 			    	bahnControl.leseAusDatei("txt");
 			    }
 	    	});
-		    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-				@Override
-				public void handle(ActionEvent e) {
-					bahnControl.schreibeBahnhoefeInCsvDatei();
-				}	
-		    });
+		    mnItmCsvExport.setOnAction(e ->
+					bahnControl.schreibeBahnhoefeInCsvDatei());
 	    }
 	    
 	    private void nehmeBahnhofAuf(){
 	    	try{ 
-	    		bahnModel.setBahnhof(new Bahnhof(
+	    		bahnModel.addBahnhof(new Bahnhof(
 	    			txtName.getText(), 
 	   	            txtOrt.getText(),
 	   	            Integer.parseInt(txtAnzahlGleise.getText()),
@@ -176,9 +172,13 @@ public class BahnhoefeView {
 	     	}
 	    }
 	    void zeigeBahnhoefeAn(){
-	    	if(bahnModel.getBahnhof()!= null){
-	    		txtAnzeige.setText(
-	    		bahnModel.getBahnhof().gibBahnhofZurueck(' '));
+	    	if(bahnModel.getBahnhoefe()!= null){
+	    		StringBuffer text = new StringBuffer();
+	    		
+	    		for (Bahnhof bahnhof : bahnModel.getBahnhoefe()) {
+	    			text.append(bahnhof.gibBahnhofZurueck(' ')).append("\n");
+	    		}
+	    		txtAnzeige.setText(text.toString());
 	    	}
 	    	else{
 	    		zeigeInformationsfensterAn("Bisher wurde keine Bahnhof aufgenommen!");
@@ -199,6 +199,6 @@ public class BahnhoefeView {
 	    }
 	
 	
-	
+	   
 
 }

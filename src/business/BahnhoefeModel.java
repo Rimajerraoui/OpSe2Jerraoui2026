@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 public class BahnhoefeModel implements ObservableVonJerraoui{
 	
-	private Bahnhof bahnhof;
+	private ArrayList<Bahnhof> bahnhoefe = new ArrayList<>();
 	private static BahnhoefeModel bahnhoefeModel;
 	private BahnhoefeModel() {}
 	public static BahnhoefeModel getInstance() {
@@ -26,12 +26,12 @@ public class BahnhoefeModel implements ObservableVonJerraoui{
 	
 	private ArrayList<ObserverVonJerraoui> observers = new ArrayList<ObserverVonJerraoui>();
 
-	public Bahnhof getBahnhof() {
-		return bahnhof;
+	public ArrayList<Bahnhof> getBahnhoefe() {
+		return bahnhoefe;
 	}
 
-	public void setBahnhof(Bahnhof bahnhof) {
-		this.bahnhof = bahnhof;
+	public void addBahnhof(Bahnhof bahnhof) {
+		this.bahnhoefe.add(bahnhof);
 		notifyObserversVonJerraoui();
 	}
 	
@@ -50,20 +50,23 @@ public class BahnhoefeModel implements ObservableVonJerraoui{
 			
 		
 			String[] zeile = reader.leseAusDatei();
-			this.bahnhof = new Bahnhof(zeile[0], 
+			reader.schliesseDatei();
+			addBahnhof(new Bahnhof(zeile[0], 
 				zeile[1], 
 				Integer.parseInt(zeile[2]), 
 				Integer.parseInt(zeile[3]), 
-				zeile[4].split("_"));
-				reader.schliesseDatei();
-				notifyObserversVonJerraoui();
+				zeile[4].split("_")));
+				
+				
 		
 	}
 	
 	public void schreibeBahnhoefeInCsvDatei() throws IOException {
 		BufferedWriter aus 
 		= new BufferedWriter(new FileWriter("BahnhoefeAusgabe.csv", true));
-		aus.write(bahnhof.gibBahnhofZurueck(';'));
+		for(Bahnhof bahnhof : bahnhoefe) {
+			aus.write(bahnhof.gibBahnhofZurueck(';'));
+		}
 		aus.close();
 	}
 	
